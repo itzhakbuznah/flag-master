@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d1b"><title>LAST PLAYER — הישרדות בלייב</title>
+<style>
+:root{--bg:#090d1b;--panel:#111a30;--line:#263656;--gold:#ffd166;--cyan:#5ee7f7;--pink:#ff568e;--green:#6df0ad;--muted:#a7b4cc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263b67 0,transparent 55%),var(--bg);color:#f5f7ff;font-family:system-ui,-apple-system,Arial,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:13px;padding:11px 15px;background:#1b2945;color:#fff;font-weight:800}button:hover{filter:brightness(1.15)}button:disabled{opacity:.4;cursor:not-allowed}.app{max-width:1180px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:clamp(23px,4vw,38px);font-weight:1000;letter-spacing:1px}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:13px}.pill{border:1px solid #42557c;border-radius:99px;padding:7px 12px;color:var(--cyan);font-size:12px;font-weight:800}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,.8fr);gap:16px;margin-top:18px}.panel{background:linear-gradient(145deg,#141f38,#0e172b);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 15px 50px #0004}.stagehead{display:flex;justify-content:space-between;align-items:center;gap:12px}.stage{font-size:13px;color:var(--cyan);font-weight:900}.timer{font-size:32px;font-weight:1000;color:var(--gold);font-variant-numeric:tabular-nums}.track{height:7px;background:#26334e;border-radius:9px;overflow:hidden;margin:12px 0 22px}.track i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .3s}.category{color:var(--gold);font-size:13px;font-weight:900;margin-bottom:9px}.question{font-size:clamp(21px,3.2vw,32px);font-weight:950;line-height:1.35;margin:8px 0 20px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{min-height:62px;text-align:right;display:flex;align-items:center;gap:12px;background:#182743;border:1px solid #344a70}.letter{display:grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:#263b60;color:var(--gold)}.answer.correct{border-color:var(--green);background:#12382f}.answer.wrong{border-color:var(--pink);background:#3b1d34}.feedback{min-height:28px;margin:15px 0 0;color:var(--green);font-weight:800}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.stat{background:#0b1427;border:1px solid var(--line);border-radius:13px;padding:11px;text-align:center}.stat b{display:block;font-size:23px;color:var(--gold)}.stat small{color:var(--muted)}.side h3{margin:0 0 12px}.players{display:grid;gap:8px;max-height:330px;overflow:auto}.player{display:flex;justify-content:space-between;gap:8px;padding:10px;border-radius:11px;background:#0b1427;border:1px solid #243452}.player small{color:var(--muted)}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.primary{background:linear-gradient(110deg,#e9a92f,#ffe18a);color:#171321;border:0}.danger{background:#48213a;border-color:#873b60}.green{background:#123d34;border-color:#26785d}.demo{color:#ffd166}.joinbox{display:flex;gap:8px;margin-top:14px}.joinbox input{min-width:0;flex:1;background:#0a1325;color:white;border:1px solid var(--line);border-radius:12px;padding:11px}.note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:13px}.hidden{display:none!important}.overlay{max-width:520px;margin:0 auto;min-height:100vh;padding:16px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,#24365f 0,#090d1b 70%)}.overlay .brand{font-size:34px}.overlay .question{font-size:25px}.overlay .answers{grid-template-columns:1fr}.overlay .panel{background:#101a30ee}.podium{color:var(--gold);font-weight:900}.foot{text-align:center;color:#7585a5;font-size:11px;margin:22px 0 8px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.app{padding:12px}.panel{padding:14px}.answers{grid-template-columns:1fr 1fr}.side{order:2}.question{font-size:23px}.timer{font-size:26px}}
+</style></head>
+<body><main id="main" class="app">
+<header class="top"><div><div class="brand">LAST <span>PLAYER</span> ⚡</div><div class="sub">הישרדות בלייב · מי נשאר עד הסוף?</div></div><div class="pill" id="connection">● מצב הדגמה — תגובות אמיתיות לא מחוברות</div></header>
+<div class="layout">
+<section class="panel">
+<div class="stagehead"><div><div class="stage" id="stage">שלב 1 מתוך 120</div><div class="sub" id="mode">סבב ידע כללי</div></div><div class="timer" id="timer">20</div></div>
+<div class="track"><i id="progress"></i></div>
+<div class="category" id="category">ידע כללי</div><div class="question" id="question">לחץ על התחלה כדי לפתוח את המשחק</div>
+<div class="answers" id="answers"></div><div class="feedback" id="feedback">הצופים עונים בתגובות A / B / C / D</div>
+<div class="stats"><div class="stat"><b id="active">0</b><small>שורדים</small></div><div class="stat"><b id="round">0</b><small>סבב</small></div><div class="stat"><b id="streak">0</b><small>רצף מוביל</small></div></div>
+<div class="controls"><button class="primary" id="start">▶ התחלת המשחק</button><button id="pause">Ⅱ השהיה</button><button id="next">הצג תשובה ←</button><button id="advance">הסבב הבא</button><button class="danger" id="reset">איפוס</button></div>
+<div class="note">מצב הדגמה פעיל. אפשר לבדוק משתתפים ותגובות בלי חיבור לטיקטוק. במצב שידור, פתח את ‎/overlay‎ כמקור דפדפן נפרד.</div>
+</section>
+<aside class="panel side"><h3>🏆 טבלת השורדים</h3><div class="players" id="players"><div class="sub">עדיין אין משתתפים</div></div>
+<div class="joinbox"><input id="playerName" maxlength="22" placeholder="שם משתתף לבדיקה"><button class="green" id="join">הצטרף</button></div>
+<div class="controls"><button id="simulate">⚡ הדמיית תגובה</button><button id="voice">🔊 קריינות: פעילה</button><button id="sound">♫ צלילים: פעילים</button></div>
+<div class="note"><b>איך משחקים?</b><br>1. הצופה כותב "הצטרף" כדי להירשם.<br>2. עונים A / B / C / D בתגובות.<br>3. תשובה נכונה נותנת נקודות ורצף. תשובה שגויה מאבדת מגן; בלי מגנים — הדחה.<br>4. כל 10 שלבים: אתגר בוס וסבב חזרה.</div>
+</aside></div><div class="foot">LAST PLAYER · משחק קהל עצמאי · חיבור TikTok LIVE דורש ספק תגובות מורשה</div></main>
+<script>
+const base=[
+['ידע כללי','איזה כוכב לכת הוא הגדול ביותר במערכת השמש?',['מאדים','צדק','נוגה','שבתאי'],1],
+['מוזיקה','מי ביצעה את הלהיט "Flowers"?',['Ariana Grande','Dua Lipa','Miley Cyrus','Taylor Swift'],2],
+['גאוגרפיה','מהי עיר הבירה של אוסטרליה?',['סידני','מלבורן','קנברה','פרת׳'],2],
+['אוכל ושפים','איזה מרכיב מרכזי יש בגוואקמולי?',['אבוקדו','חציל','מלפפון','קישוא'],0],
+['ספורט','כמה שחקנים מכל קבוצה נמצאים על המגרש בכדורגל?',['9','10','11','12'],2],
+['טלוויזיה','באיזו סדרה מופיעה הדמות וולטר ווייט?',['חברים','שובר שורות','בית הנייר','אוזרק'],1],
+['מדע','איזה גז צמחים קולטים בתהליך הפוטוסינתזה?',['חמצן','הליום','פחמן דו-חמצני','מימן'],2],
+['קולנוע','מי ביים את הסרט טיטניק משנת 1997?',['כריסטופר נולאן','ג׳יימס קמרון','סטיבן ספילברג','רידלי סקוט'],1],
+['חידות','מה עולה אבל אף פעם לא יורד?',['עשן','הגיל','בלון','גשם'],1],
+['ריאליטי','מה פירוש המילה אודישן?',['הצבעה','מבחן קבלה','הדחה','גמר'],1],
+['ידע כללי','כמה ימים יש בשנה מעוברת?',['364','365','366','367'],2],
+['מוזיקה','איזו להקה הוציאה את האלבום Abbey Road?',['Queen','The Beatles','ABBA','Coldplay'],1],
+['גאוגרפיה','איזה ים נמצא ממערב לישראל?',['ים סוף','ים המלח','הים התיכון','הים השחור'],2],
+['אוכל ושפים','מהו המרכיב העיקרי בחומוס?',['עדשים','גרגירי חומוס','שעועית','אפונה'],1],
+['ספורט','באיזה ענף משתמשים במונח "נוקאאוט"?',['טניס','שחייה','אגרוף','כדורסל'],2],
+['מדע','מהו הסמל הכימי של זהב?',['Ag','Au','Fe','Go'],1],
+['קולנוע','איזו דמות אומרת "I am your father"?',['יודה','דארת׳ ויידר','לוק סקייווקר','האן סולו'],1],
+['לוגיקה','אם עקפת את המקום השני במרוץ, באיזה מקום אתה?',['ראשון','שני','שלישי','רביעי'],1],
+['טלוויזיה','באיזו עיר מתרחשת הסדרה "חברים"?',['לונדון','שיקגו','ניו יורק','לוס אנג׳לס'],2],
+['ידע כללי','מהו האוקיינוס הגדול בעולם?',['האטלנטי','ההודי','השקט','הארקטי'],2],
+['מוזיקה','איזה כלי כולל קלידים, פטישים ומיתרים?',['חליל','פסנתר','תוף','כינור'],1],
+['גאוגרפיה','באיזו מדינה נמצאת העיר מרקש?',['ספרד','מרוקו','פורטוגל','מצרים'],1],
+['אוכל ושפים','מהו ריזוטו?',['מרק','תבשיל אורז איטלקי','קינוח','לחם'],1],
+['ספורט','כמה נקודות שווה סל רגיל בכדורסל מתוך קשת השלוש?',['1','2','3','4'],1],
+['מדע','איזה איבר מזרים דם בגוף?',['ריאות','כבד','לב','כליות'],2],
+['חידות','מה יש לו שיניים אך אינו אוכל?',['מסרק','כיסא','חלון','שעון'],0],
+['קולנוע','מי גילם את ג׳ק בסרט טיטניק?',['בראד פיט','לאונרדו דיקפריו','טום קרוז','מאט דיימון'],1],
+['ידע כללי','כמה צבעים יש בקשת בענן לפי החלוקה המקובלת?',['5','6','7','8'],2],
+['ריאליטי','מהו "גלגל הצלה" בתוכנית חידונים?',['פרס כספי','עזרה למתמודד','הדחה','פרסומת'],1],
+['גאוגרפיה','איזו מדינה בצורת מגף?',['יוון','איטליה','צ׳ילה','נורווגיה'],1]
+];
+const questions=Array.from({length:120},(_,i)=>{const q=base[i%base.length];return {cat:q[0],q:q[1],a:q[2],correct:q[3],boss:(i+1)%10===0}});
+let state={idx:0,time:20,running:false,revealed:false,players:[],voice:true,sound:true,interval:null};
+const $=id=>document.getElementById(id);const letters=['A','B','C','D'];
+function speak(t){if(!state.voice||!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='he-IL';u.rate=1.04;speechSynthesis.speak(u)}
+function beep(freq=620,d=100){if(!state.sound)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;g.gain.value=.06;o.connect(g);g.connect(c.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d/1000);o.stop(c.currentTime+d/1000)}catch(e){}}
+function render(){let q=questions[state.idx];$('stage').textContent='שלב '+(state.idx+1)+' מתוך 120'+(q.boss?' · 👑 בוס':'');$('mode').textContent=q.boss?'אתגר בוס — ניקוד כפול':'סבב הישרדות';$('category').textContent=q.cat;$('question').textContent=q.q;$('timer').textContent=state.time;$('progress').style.width=(state.time/20*100)+'%';$('round').textContent=state.idx+1;$('active').textContent=state.players.filter(p=>p.alive).length;$('streak').textContent=Math.max(0,...state.players.map(p=>p.streak));$('answers').innerHTML=q.a.map((a,i)=>'<button class="answer '+(state.revealed&&i===q.correct?'correct':'')+'" data-answer="'+i+'"><span class="letter">'+letters[i]+'</span><span>'+a+'</span></button>').join('');document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>answer('צופה',+b.dataset.answer));$('feedback').textContent=state.revealed?'התשובה הנכונה: '+letters[q.correct]+' — '+q.a[q.correct]:'הצופים עונים בתגובות A / B / C / D';renderPlayers()}
+function renderPlayers(){let ps=[...state.players].sort((a,b)=>b.score-a.score);$('players').innerHTML=ps.length?ps.map((p,i)=>'<div class="player"><div>'+(i<3?['🥇','🥈','🥉'][i]:'#'+(i+1))+' <b>'+esc(p.name)+'</b><br><small>'+(p.alive?'🟢 במשחק':'🔴 הודח')+' · '+p.shields+' מגנים</small></div><b>'+p.score+' נק׳</b></div>').join(''):'<div class="sub">עדיין אין משתתפים</div>'}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function join(name){name=(name||'').trim();if(!name)return;if(state.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))return;state.players.push({name,score:0,shields:2,streak:0,alive:true,last:-1});render();speak(name+' הצטרף למשחק')}
+function answer(name,n){if(state.revealed)return;let p=state.players.find(x=>x.name===name);if(!p){join(name);p=state.players[state.players.length-1]}if(p.last===state.idx||!p.alive)return;p.last=state.idx;let q=questions[state.idx];if(n===q.correct){p.score+=q.boss?200:100;p.streak++;if(p.streak%4===0)p.shields=Math.min(3,p.shields+1);beep(850,130)}else{p.streak=0;p.shields--;if(p.shields<0)p.alive=false;beep(190,200)}renderPlayers()}
+function reveal(){if(state.revealed)return;state.revealed=true;let q=questions[state.idx];$('feedback').textContent='התשובה הנכונה: '+letters[q.correct]+' — '+q.a[q.correct];speak('התשובה הנכונה היא '+q.a[q.correct]);beep(760,180);render()}
+function stop(){state.running=false;clearInterval(state.interval);$('pause').textContent='Ⅱ השהיה'}
+function start(){if(state.running)return;state.running=true;$('start').textContent='▶ המשחק רץ';state.interval=setInterval(()=>{if(state.time>0){state.time--;render();if(state.time<=5)beep(420,70)}else{stop();reveal()}},1000);speak('מתחילים! בהצלחה לכולם')}
+function advance(){stop();state.idx=(state.idx+1)%questions.length;state.time=20;state.revealed=false;render();if(state.idx%10===9)speak('הגיע הזמן לאתגר בוס!');}
+$('start').onclick=start;$('pause').onclick=()=>{if(state.running){stop();$('pause').textContent='▶ המשך'}else start()};$('next').onclick=()=>{stop();reveal()};$('advance').onclick=advance;$('reset').onclick=()=>{stop();state.idx=0;state.time=20;state.revealed=false;state.players=[];$('start').textContent='▶ התחלת המשחק';render()};$('join').onclick=()=>{join($('playerName').value);$('playerName').value=''};$('playerName').onkeydown=e=>{if(e.key==='Enter')$('join').click()};$('simulate').onclick=()=>{if(!state.players.length)join('צופה'+(Math.floor(Math.random()*90)+10));let p=state.players.filter(p=>p.alive&&p.last!==state.idx);if(p.length)answer(p[Math.floor(Math.random()*p.length)].name,Math.floor(Math.random()*4));else $('feedback').textContent='כל המשתתפים כבר ענו בסבב הזה'};$('voice').onclick=()=>{state.voice=!state.voice;$('voice').textContent='🔊 קריינות: '+(state.voice?'פעילה':'כבויה')};$('sound').onclick=()=>{state.sound=!state.sound;$('sound').textContent='♫ צלילים: '+(state.sound?'פעילים':'כבויים')};
+if(location.pathname.endsWith('/overlay')||location.pathname.endsWith('/overlay/')){$('main').classList.add('hidden');let q=questions[0];document.body.innerHTML='<main class="overlay"><div class="brand">LAST <span>PLAYER</span> ⚡</div><div class="pill">שידור חי · מצב תצוגה</div><section class="panel"><div class="stage" id="stage">שלב 1 מתוך 120</div><div class="timer" id="timer">20</div><div class="category" id="category">'+q.cat+'</div><div class="question" id="question">'+q.q+'</div><div class="answers">'+q.a.map((a,i)=>'<div class="answer"><span class="letter">'+letters[i]+'</span>'+a+'</div>').join('')+'</div><p class="podium">הצטרפו וענו בתגובות!</p></section></main>'}
+render();
+</script></body></html>
