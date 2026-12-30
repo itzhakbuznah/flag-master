@@ -20,7 +20,7 @@
 <div class="giftrow"><button class="gift blue" onclick="add('A',1)">💙 BLUE +1</button><button class="gift pink" onclick="add('B',1)">💜 PURPLE +1</button><button class="gift blue" onclick="add('A',5)">🌹 BLUE +5</button><button class="gift pink" onclick="add('B',5)">🎁 PURPLE +5</button></div>
 <div class="admin" id="admin"><button class="start" onclick="toggle()">▶ START / PAUSE</button><button onclick="reset()">↻ RESET</button><button onclick="edit()">✎ EDIT</button></div>
 <div class="edit" id="edit"><input id="inputA" value="BLUE FIGHTER" maxlength="16"><input id="inputB" value="PURPLE FIGHTER" maxlength="16"><button onclick="saveNames()">SAVE</button></div>
-<div class="note">DEMO MODE · Gift buttons are manual test controls. TikTok gifts/comments are not connected yet.</div></section>
+<div class="note" id="liveNote">LIVE BRIDGE: add &amp;bridge=YOUR_NODE_SERVICE_URL to the game URL. Viewers comment BLUE or PURPLE, then gifts score for their chosen team.</div></section>
 <div class="banner" id="banner"><div id="winner">🏆 WINNER!</div></div>
 </main>
 <script>
@@ -34,4 +34,20 @@ function edit(){$('app').classList.toggle('editing');}
 function saveNames(){let x=$('inputA').value.trim()||'BLUE FIGHTER',y=$('inputB').value.trim()||'PURPLE FIGHTER';$('nameA').textContent=x;$('nameB').textContent=y;$('app').classList.remove('editing')}
 if(new URLSearchParams(location.search).has('overlay')){$('admin').classList.add('hide');$('edit').classList.add('hide')}
 draw();
+</script>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const bridge = params.get("bridge");
+  if (!bridge) return;
+  const note = document.getElementById("liveNote");
+  const clean = bridge.replace(/\/$/, "");
+  const source = new EventSource(clean + "/events");
+  const status = state => { if (note) note.textContent = state === "connected" ? "🟢 מחובר ללייב @nonoba22 · כתבו BLUE או PURPLE ואז שלחו מתנה" : "🟠 חיבור ללייב: " + state; };
+  source.addEventListener("status", e => { try { status(JSON.parse(e.data).state); } catch {} });
+  source.addEventListener("vote", e => { const v = JSON.parse(e.data); add(v.team, 1); });
+  source.addEventListener("gift", e => { const g = JSON.parse(e.data); add(g.team, Math.max(1, Number(g.points) || 1)); });
+  source.addEventListener("unassignedGift", () => { if (note) note.textContent = "🎁 בחרו צד קודם: כתבו BLUE או PURPLE ואז שלחו מתנה"; });
+  source.onerror = () => status("מנסה להתחבר מחדש");
+})();
 </script></body></html>
